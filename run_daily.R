@@ -10,8 +10,7 @@ is_file_unchanged <- PremPredict2::calc_unchanged(
 force_build <- identical(Sys.getenv("FORCE_BUILD"), "true")
 build <- !is_file_unchanged || force_build
 
-cat("Is the csv unchanged?")
-cat(is_file_unchanged)
+cat("Is the csv unchanged? ", is_file_unchanged, "\n")
 
 # Heartbeat: changes every run, so the repo always shows activity
 writeLines(
@@ -19,24 +18,7 @@ writeLines(
   "data/last_checked.txt"
 )
 
-cat("Get Bluesky auth")
-
-# Initial test of Bskyr functionality
-
-user <- bskyr::bs_get_user()
-pass <- bskyr::bs_get_pass()
-
-auth <- bskyr::bs_auth(
-  user = user,
-  pass = pass
-)
-
-bskyr::bs_post(
-  text = "This is a one-off test.",
-  auth = auth
-)
-
-cat("Main routine")
+cat("Main routine", "\n")
 
 # Main routine; only run if the csv has changed
 if (build) {
@@ -210,7 +192,28 @@ if (build) {
     selfcontained = TRUE
   )
 
+  cat("Get Bluesky auth", "\n")
+
+  # Send Bluesky post ----
+
+  user <- bskyr::bs_get_user()
+  pass <- bskyr::bs_get_pass()
+
+  auth <- bskyr::bs_auth(
+    user = user,
+    pass = pass
+  )
+
+  bskyr::bs_post(
+    text = "Given the latest #EPL results, what are your team's chances this season? And how important is their next game? https://www.p0bs.com #PremierLeague #Football #Soccer",
+    images = 'out/chart.svg',
+    images_alt = "In each cell of the table below, the large number in bold is the current chance of a season-long event happening. Of Arsenal being the winner, for example, or of Liverpool finishing in the top 5. The small numbers below it show what that chance will become if the team loses, draws or wins its next game. Below each team's name, you'll also find its opponent in this next game.",
+    auth = auth
+  )
+
   # Finalise ----
+
+  cat("Finalise", "\n")
 
   # README.md for the repo's main page (also writes README_files/ if there are figures)
   rmarkdown::render(
