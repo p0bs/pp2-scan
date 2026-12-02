@@ -22,9 +22,13 @@ writeLines(
 cat("Get Bluesky auth")
 
 # Initial test of Bskyr functionality
+
+user <- bskyr::bs_get_user()
+pass <- bskyr::bs_get_pass()
+
 auth <- bskyr::bs_auth(
-  user = bskyr::bs_get_user(Sys.getenv("BLUESKY_APP_USER")),
-  pass = bskyr::bs_get_pass(Sys.getenv("BLUESKY_APP_PASS"))
+  user = user,
+  pass = pass
 )
 
 bskyr::bs_post(
