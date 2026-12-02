@@ -20,19 +20,11 @@ jobs:
         env:
           GITHUB_PAT: ${{ secrets.PP2_PAT }}  # lets pak install the private pp2
 
-      - name: Run test Bluesky code
-        env:
-          BLUESKY_APP_USER: p0bs.com
-          BLUESKY_APP_PASS: ${{ secrets.BLUESKY_APP_PASS }}
-        run: |
-          Rscript -e '
-            cat("Username available:", nzchar(Sys.getenv("BLUESKY_APP_USER")), "\n")
-            cat("Password available:", nzchar(Sys.getenv("BLUESKY_APP_PASS")), "\n")
-          '
-
       - name: Run daily script
         id: run
         env:
+          BLUESKY_APP_USER: p0bs.com
+          BLUESKY_APP_PASS: ${{ secrets.BLUESKY_APP_PASS }}
           FORCE_BUILD: ${{ github.event_name != 'schedule' }}
         run: Rscript run_daily.R
 
