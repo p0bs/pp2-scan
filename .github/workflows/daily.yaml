@@ -22,6 +22,16 @@ jobs:
           BLUESKY_APP_USER: ${{ secrets.BLUESKY_APP_USER }}  # access to Bluesky
           BLUESKY_APP_PASS: ${{ secrets.BLUESKY_APP_PASS }}  # access to Bluesky
 
+      - name: Run test Bluesky code
+        env:
+          BLUESKY_APP_USER: p0bs.com
+          BLUESKY_APP_PASS: ${{ secrets.BLUESKY_APP_PASS }}
+        run: |
+          Rscript -e '
+            cat("Username available:", nzchar(Sys.getenv("BLUESKY_APP_USER")), "\n")
+            cat("Password available:", nzchar(Sys.getenv("BLUESKY_APP_PASS")), "\n")
+          '
+
       - name: Run daily script
         id: run
         env:
