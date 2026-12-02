@@ -19,6 +19,8 @@ jobs:
       - uses: r-lib/actions/setup-r-dependencies@v2
         env:
           GITHUB_PAT: ${{ secrets.PP2_PAT }}  # lets pak install the private pp2
+          BLUESKY_APP_USER: ${{ secrets.BLUESKY_APP_USER }}  # access to Bluesky
+          BLUESKY_APP_PASS: ${{ secrets.BLUESKY_APP_PASS }}  # access to Bluesky
 
       - name: Run daily script
         id: run

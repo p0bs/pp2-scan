@@ -14,6 +14,19 @@ writeLines(
   "data/last_checked.txt"
 )
 
+# Initial test of Bskyr functionality
+auth <- bskyr::bs_auth(
+  user = bskyr::bs_get_user(),
+  pass = bskyr::bs_get_pass()
+)
+
+bskyr::bs_post(
+  text = "This is a test.",
+  auth = auth
+)
+
+
+# Main routine; only run if the csv has changed
 if (build) {
   dir.create("out", showWarnings = FALSE)
   library(PremPredict2)
