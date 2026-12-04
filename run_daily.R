@@ -205,7 +205,7 @@ if (build) {
   )
 
   bskyr::bs_post(
-    text = "What are your team's #EPL chances this season? And how important is their next game? https://www.p0bs.com #PremierLeague #Football #Soccer",
+    text = "Has your team's last result changed its chances in the #PremierLeague this season? And how important is their next game? Answers at https://www.p0bs.com and in the table below. \n #EPL #Football #Soccer",
     images = "out/table.png",
     images_alt = "In each cell of the table below, the large number in bold is the current chance of a season-long event happening. Of Arsenal being the winner, for example, or of Liverpool finishing in the top 5. The small numbers below it show what that chance will become if the team loses, draws or wins its next game. Below each team's name, you'll also find its opponent in this next game.",
     embed = FALSE,
