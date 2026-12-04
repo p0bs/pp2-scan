@@ -160,7 +160,7 @@ if (build) {
   reactable_to_png <- function(
     widget,
     png_file,
-    zoom = 2,
+    zoom = 1,
     width = 600,
     delay = 1
   ) {
