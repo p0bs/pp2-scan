@@ -1,6 +1,6 @@
 # Add
 
-cat("Start run_daily script")
+cat("Start run_daily script", "\n")
 
 is_file_unchanged <- PremPredict2::calc_unchanged(
   value_url = "https://www.football-data.co.uk/mmz4281/2627/E0.csv",
@@ -160,8 +160,8 @@ if (build) {
   reactable_to_png <- function(
     widget,
     png_file,
-    zoom = 3,
-    width = 600,
+    zoom = 2,
+    width = 1200,
     delay = 1
   ) {
     html_temp <- tempfile(fileext = ".html")
