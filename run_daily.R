@@ -161,7 +161,7 @@ if (build) {
     widget,
     png_file,
     zoom = 2,
-    width = 1200,
+    width = 600,
     delay = 1
   ) {
     html_temp <- tempfile(fileext = ".html")
