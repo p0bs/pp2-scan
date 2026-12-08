@@ -9,7 +9,7 @@ permissions:
 
 jobs:
   daily:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v6            # keep the versions your template generated
       - uses: r-lib/actions/setup-pandoc@v2

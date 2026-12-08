@@ -179,6 +179,8 @@ if (build) {
     invisible(png_file)
   }
 
+  options(chromote.timeout = 60) # give Chrome longer than 10s to start
+
   reactable_to_png(output_table, "out/table.png")
 
   coefficients_table <- PremPredict2::print_model_coefficients(
